@@ -2,5 +2,5 @@
 // NEVER put a service_role/secret key in this file.
 window.NEXORA_SUPABASE = {
   url: "https://vockxcqozawmekkpfwxl.supabase.co",
-  anonKey: "നിങ്ങളുടെ മുഴുവൻ_PUBLISHABLE_KEY"
+  anonKey: "sb_publishable_നിങ്ങളുടെ_മുഴുവൻ_key"
 };
