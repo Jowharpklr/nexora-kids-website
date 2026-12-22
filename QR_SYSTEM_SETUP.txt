@@ -1,0 +1,25 @@
+NEXORA Kids website + QR Learning Zone integration
+
+WHAT IS INCLUDED
+- index.html: main bilingual website, updated Learning Zone section with four theme links.
+- learning-zone/jungle.html
+- learning-zone/ocean.html
+- learning-zone/magic.html
+- learning-zone/space.html
+
+HOW TO USE
+1. Upload the complete folder structure to your web hosting account. Keep the learning-zone folder beside index.html.
+2. Confirm your final website domain and that all four learning pages open correctly.
+3. Create one QR code per kit/series pointing to its matching live page:
+   Jungle Safari: https://YOUR-DOMAIN/learning-zone/jungle.html
+   Ocean World: https://YOUR-DOMAIN/learning-zone/ocean.html
+   Magic Kingdom: https://YOUR-DOMAIN/learning-zone/magic.html
+   Space Explorer: https://YOUR-DOMAIN/learning-zone/space.html
+4. Replace YOUR-DOMAIN with your actual live domain. Do not print QR codes until the domain and pages are tested.
+5. Add your actual video links, PDF worksheet files and parent guides in the relevant learning pages before launch.
+
+IMPORTANT
+- These are ready-made page structures; video and worksheet content are placeholders and must be added.
+- QR codes are not generated yet because the public website domain has not been confirmed or published.
+- WhatsApp contact is configured as +91 92922 14569.
+- Add confirmed business email, prices, product photos and delivery terms before accepting online orders.
