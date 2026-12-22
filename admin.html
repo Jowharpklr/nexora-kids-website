@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA Kids | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f7fb;color:#20324a}
+.wrap{width:min(1100px,94%);margin:35px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;color:#183153}.muted{color:#64748b}.panel,.stat{background:white;border:1px solid #e3eaf0;border-radius:16px;padding:20px;box-shadow:0 8px 24px #1831530b}
+input,button,select{font:inherit;padding:11px 13px;border-radius:10px;border:1px solid #d5dee7}button{background:#16a6a1;color:white;border:0;font-weight:750;cursor:pointer}button.secondary{background:#e8eef4;color:#183153}button:disabled{opacity:.5}
+.login{max-width:420px;margin:55px auto}.login input{display:block;width:100%;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat b{font-size:1.8rem;color:#183153;display:block}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e7edf2;vertical-align:top}th{background:#f7fafc;color:#42536a;font-size:.85rem}
+.tableWrap{overflow:auto;border-radius:14px;border:1px solid #e3eaf0}.status{min-width:130px}.error{color:#b42318}.success{color:#067647}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap">
+<div class="top"><div><h1>NEXORA Kids Admin</h1><div class="muted">Private order dashboard</div></div><a href="index.html">← View website</a></div>
+<section id="loginPanel" class="panel login"><h2>Admin Login</h2><p class="muted">Sign in with the authorized admin email.</p>
+<form id="loginForm"><input id="email" type="email" value="jowharpklr@gmail.com" required autocomplete="username"><input id="password" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">Login</button></form><p id="loginMessage" aria-live="polite" class="muted"></p></section>
+<section id="dashboard" hidden><div class="top"><h2>Orders</h2><button id="logout" class="secondary">Log out</button></div>
+<div class="stats"><div class="stat">Total orders<b id="total">0</b></div><div class="stat">New<b id="newCount">0</b></div><div class="stat">Confirmed<b id="confirmed">0</b></div><div class="stat">Delivered<b id="delivered">0</b></div></div>
+<div class="tools"><input id="search" placeholder="Search name / phone"><select id="filter"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select><button id="refresh">Refresh orders</button></div>
+<div class="tableWrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Kit</th><th>Delivery</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="orders"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+<p id="dashboardMessage" class="muted" aria-live="polite"></p></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+const ADMIN_EMAIL='jowharpklr@gmail.com';
+const configured=window.NEXORA_SUPABASE && !NEXORA_SUPABASE.url.includes('YOUR_') && !NEXORA_SUPABASE.anonKey.includes('YOUR_');
+let db,allOrders=[];
+const $=id=>document.getElementById(id);
+function say(id,text,cls='muted'){$(id).textContent=text;$(id).className=cls}
+function setup(){if(!configured){say('loginMessage','Setup needed: add Supabase URL and anon key in supabase-config.js.','error');return false}db=window.supabase.createClient(NEXORA_SUPABASE.url,NEXORA_SUPABASE.anonKey);return true}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!setup())return;say('loginMessage','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say('loginMessage',error.message,'error');return}if(data.user.email.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();say('loginMessage','This account is not authorized as the NEXORA admin.','error');return}await showDashboard()});
+async function showDashboard(){ $('loginPanel').hidden=true;$('dashboard').hidden=false;await loadOrders()}
+async function loadOrders(){say('dashboardMessage','Loading orders…');const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});if(error){say('dashboardMessage',error.message,'error');return}allOrders=data||[];render()}
+function render(){const q=$('search').value.toLowerCase(),f=$('filter').value;const rows=allOrders.filter(o=>(!f||o.status===f)&&(!q||(`${o.customer_name} ${o.phone}`).toLowerCase().includes(q)));
+$('total').textContent=allOrders.length;$('newCount').textContent=allOrders.filter(o=>o.status==='New').length;$('confirmed').textContent=allOrders.filter(o=>o.status==='Confirmed').length;$('delivered').textContent=allOrders.filter(o=>o.status==='Delivered').length;
+$('orders').innerHTML=rows.length?rows.map(o=>`<tr><td><b>${esc(o.id.slice(0,8))}</b><br><small>${new Date(o.created_at).toLocaleString()}</small></td><td><b>${esc(o.customer_name)}</b><br>${esc(o.phone)}<br>${esc(o.email||'')}</td><td>${esc(o.series)}<br>Qty: ${o.quantity}</td><td>${esc(o.address)}<br>${esc(o.district)} - ${esc(o.pincode)}</td><td>${esc(o.payment_method)}</td><td>${esc(o.status)}</td><td><select class="status" data-id="${esc(o.id)}"><option ${o.status==='New'?'selected':''}>New</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Dispatched'?'selected':''}>Dispatched</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select><button class="saveStatus" data-id="${esc(o.id)}">Save</button></td></tr>`).join(''):'<tr><td colspan="7">No orders found.</td></tr>';
+document.querySelectorAll('.saveStatus').forEach(b=>b.onclick=async()=>{const id=b.dataset.id,select=document.querySelector(`select[data-id="${CSS.escape(id)}"]`);b.disabled=true;const {error}=await db.from('orders').update({status:select.value}).eq('id',id);b.disabled=false;if(error){say('dashboardMessage',error.message,'error');return}say('dashboardMessage','Order status updated.','success');await loadOrders()});
+say('dashboardMessage',`${rows.length} order(s) shown.`)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('search').oninput=render;$('filter').onchange=render;$('refresh').onclick=loadOrders;
+$('logout').onclick=async()=>{await db.auth.signOut();$('dashboard').hidden=true;$('loginPanel').hidden=false;$('password').value='';say('loginMessage','You are logged out.')};
+(async()=>{if(!setup())return;const {data}=await db.auth.getSession();if(data.session){if(data.session.user.email.toLowerCase()===ADMIN_EMAIL)await showDashboard();else await db.auth.signOut()}})();
+</script></body></html>

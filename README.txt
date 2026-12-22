@@ -1,4 +1,8 @@
-NEXORA Kids bilingual website starter
-Open index.html in a browser to preview.
-WhatsApp links are configured for +91 92922 14569.
-Before publishing, add confirmed business email/address, product photos, prices, stock and delivery terms. This package is not yet hosted on a public domain.
+NEXORA Kids bilingual website + QR Learning Zone + online order system.
+
+Open index.html in a browser for local preview.
+Upload all files and folders to the GitHub repository root.
+Read SUPABASE_ORDER_SETUP_MALAYALAM.txt before accepting online orders.
+Supabase configuration is required for order submission and private admin dashboard.
+Admin login email: jowharpklr@gmail.com
+Never publish a Supabase service_role/secret key.

@@ -1,0 +1,70 @@
+NEXORA KIDS – ORDER SYSTEM SETUP (Malayalam)
+
+ഈ package-ൽ ചേർത്തത്:
+- Website-ൽ customer order form
+- admin.html എന്ന private admin dashboard
+- supabase-config.js എന്ന configuration file
+- supabase-setup.sql എന്ന database + security policies
+
+പ്രധാനമായി:
+ഇത് GitHub Pages-ൽ upload ചെയ്താൽ മാത്രം orders സ്വീകരിക്കില്ല. Supabase project സജ്ജീകരിക്കണം.
+ഇപ്പോൾ നൽകിയ email admin ആയി നിശ്ചയിച്ചിട്ടുണ്ട്: jowharpklr@gmail.com
+Password ഇവിടെ നൽകിയിട്ടില്ല; Supabase-ൽ നിങ്ങൾ തന്നെ സൃഷ്ടിക്കുക.
+
+STEP 1 – Supabase project
+1. https://supabase.com തുറന്ന് account ഉണ്ടാക്കുക / login ചെയ്യുക.
+2. New project തിരഞ്ഞെടുക്കുക.
+3. Project name: nexora-kids-orders
+4. Database password സൃഷ്ടിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക.
+5. Region: ഏറ്റവും അടുത്ത ലഭ്യമായ India region തിരഞ്ഞെടുക്കുക.
+6. Project create ആകുന്നത് വരെ കാത്തിരിക്കുക.
+
+STEP 2 – Database table & security
+1. Supabase project-ൽ SQL Editor തുറക്കുക.
+2. ഈ package-ലുള്ള supabase-setup.sql തുറന്ന് മുഴുവൻ SQL copy ചെയ്യുക.
+3. SQL Editor-ൽ paste ചെയ്ത് Run ചെയ്യുക.
+ഇത് customer-ന് order insert ചെയ്യാൻ മാത്രം അനുവദിക്കും. Order list കാണാനും status update ചെയ്യാനും നിശ്ചയിച്ച admin email-ന് മാത്രം അനുമതി നൽകും.
+
+STEP 3 – Admin login user
+1. Supabase → Authentication → Users → Add user.
+2. Email: jowharpklr@gmail.com
+3. നിങ്ങൾക്കറിയാവുന്ന ശക്തമായ password സജ്ജീകരിക്കുക.
+4. Email confirmation ആവശ്യപ്പെട്ടാൽ confirm ചെയ്യുക / provider settings അനുസരിച്ച് user confirm ചെയ്യുക.
+5. Admin dashboard-ൽ ഈ email ഉപയോഗിച്ച് login ചെയ്യുക.
+
+STEP 4 – Project URL & anon key
+1. Supabase → Project Settings → API (അല്ലെങ്കിൽ API Keys).
+2. Project URL copy ചെയ്യുക.
+3. anon / publishable public key copy ചെയ്യുക.
+4. supabase-config.js തുറക്കുക:
+   url: "YOUR_SUPABASE_PROJECT_URL"
+   anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+ഇവിടെ നിങ്ങളുടെ യഥാർത്ഥ URL, anon/public key ഇടുക.
+NEVER use service_role / secret key in website files. അത് പൊതുജനങ്ങൾക്ക് കാണാം.
+
+STEP 5 – GitHub upload
+1. Updated package extract ചെയ്യുക.
+2. പുതിയ files ഉൾപ്പെടെ എല്ലാ files-ഉം repository root-ലേക്ക് upload ചെയ്ത് commit ചെയ്യുക:
+   index.html (updated)
+   admin.html
+   supabase-config.js
+   supabase-setup.sql
+   SUPABASE_ORDER_SETUP_MALAYALAM.txt
+   existing learning-zone folder and other files
+3. Existing files replace ചെയ്യുക. learning-zone pages നിലനിർത്തുക.
+4. GitHub Pages deployment complete ആകുന്നത് വരെ കാത്തിരിക്കുക.
+
+STEP 6 – Test
+Customer order page:
+https://jowharpklr.github.io/nexora-kids-website/#order
+
+Admin dashboard:
+https://jowharpklr.github.io/nexora-kids-website/admin.html
+
+ആദ്യം ചെറിയ test order submit ചെയ്യുക. Admin login ചെയ്ത് order കാണുന്നുണ്ടോ, status മാറ്റാൻ കഴിയുന്നുണ്ടോ പരിശോധിക്കുക. Test order പിന്നീട് delete ചെയ്യാം (Supabase Table Editor).
+
+കുറിപ്പ്:
+- Payment gateway ഇതിൽ ചേർത്തിട്ടില്ല. Payment preference മാത്രം രേഖപ്പെടുത്തും; payment confirmed ആണെന്ന് ഇതു സൂചിപ്പിക്കില്ല.
+- Customer order ലഭിച്ചതിന് ശേഷം phone/WhatsApp വഴി availability, final price, shipping, payment എന്നിവ confirm ചെയ്യുക.
+- Public order form-ൽ rate limiting / CAPTCHA ചേർക്കുന്നത് നല്ലതാണ്, spam തടയാൻ.
+- Supabase anon/public key frontend-ൽ ഉപയോഗിക്കാനാണ്; security RLS policies ആണ് നിയന്ത്രിക്കുന്നത്.
