@@ -1,43 +1,73 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXORA Kids | Admin Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f7fb;color:#20324a}
-.wrap{width:min(1100px,94%);margin:35px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0;color:#183153}.muted{color:#64748b}.panel,.stat{background:white;border:1px solid #e3eaf0;border-radius:16px;padding:20px;box-shadow:0 8px 24px #1831530b}
-input,button,select{font:inherit;padding:11px 13px;border-radius:10px;border:1px solid #d5dee7}button{background:#16a6a1;color:white;border:0;font-weight:750;cursor:pointer}button.secondary{background:#e8eef4;color:#183153}button:disabled{opacity:.5}
-.login{max-width:420px;margin:55px auto}.login input{display:block;width:100%;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat b{font-size:1.8rem;color:#183153;display:block}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e7edf2;vertical-align:top}th{background:#f7fafc;color:#42536a;font-size:.85rem}
-.tableWrap{overflow:auto;border-radius:14px;border:1px solid #e3eaf0}.status{min-width:130px}.error{color:#b42318}.success{color:#067647}
-@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><main class="wrap">
-<div class="top"><div><h1>NEXORA Kids Admin</h1><div class="muted">Private order dashboard</div></div><a href="index.html">← View website</a></div>
+:root{--navy:#183153;--teal:#16a6a1;--ink:#26364b;--muted:#64748b;--line:#e4ebf0;--bg:#f5f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1240px,94%);margin:28px auto 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1,h2,h3,p{margin-top:0}h1{margin-bottom:2px;color:var(--navy);font-size:1.8rem}.muted,small{color:var(--muted)}a{color:var(--teal);font-weight:700;text-decoration:none}
+.panel,.stat,.chartbox{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 6px 22px #18315308}
+button,input,select{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid #d5dfe7}button{background:var(--teal);color:#fff;border:0;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}button.secondary{background:#eaf0f4;color:var(--navy)}.login{max-width:430px;margin:55px auto}.login input{display:block;width:100%;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin:18px 0}.stat{padding:15px}.stat span{display:block;color:var(--muted);font-size:.86rem}.stat b{display:block;font-size:1.8rem;color:var(--navy);margin-top:3px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.tools input{flex:1;min-width:210px}.tools select{min-width:145px;background:white}
+.analytics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chartbox h3{font-size:1rem;margin-bottom:12px;color:var(--navy)}.barrow{display:grid;grid-template-columns:125px 1fr 32px;gap:9px;align-items:center;margin:10px 0;font-size:.88rem}.track{height:10px;background:#edf2f5;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--teal);border-radius:99px;min-width:0}
+.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}table{width:100%;border-collapse:collapse;min-width:950px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e9eef2;vertical-align:top}th{background:#f7fafb;color:#42536a;font-size:.84rem;position:sticky;top:0}td small{display:block}.status{min-width:135px;background:white}.actionrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mini{padding:8px 10px;font-size:.83rem}.error{color:#b42318}.success{color:#067647}
+.modalback{position:fixed;inset:0;background:#10243dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.open{display:flex}.modal{background:white;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:17px;padding:22px;box-shadow:0 20px 70px #0003}.modalhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail{padding:10px;background:#f7fafb;border-radius:10px;overflow-wrap:anywhere}.detail b{display:block;font-size:.8rem;color:var(--muted);margin-bottom:3px}.modalactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.analytics{grid-template-columns:1fr}.detailgrid{grid-template-columns:1fr}.wrap{margin-top:18px}.stat b{font-size:1.5rem}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div><h1>NEXORA Kids Admin</h1><div class="muted">Order management and reports</div></div><div class="actionrow"><a href="index.html">← View website</a></div></div>
 <section id="loginPanel" class="panel login"><h2>Admin Login</h2><p class="muted">Sign in with the authorized admin email.</p>
 <form id="loginForm"><input id="email" type="email" value="jowharpklr@gmail.com" required autocomplete="username"><input id="password" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">Login</button></form><p id="loginMessage" aria-live="polite" class="muted"></p></section>
-<section id="dashboard" hidden><div class="top"><h2>Orders</h2><button id="logout" class="secondary">Log out</button></div>
-<div class="stats"><div class="stat">Total orders<b id="total">0</b></div><div class="stat">Order Placed<b id="newCount">0</b></div><div class="stat">Confirmed<b id="confirmed">0</b></div><div class="stat">Delivered<b id="delivered">0</b></div></div>
-<div class="tools"><input id="search" placeholder="Search name / phone"><select id="filter"><option value="">All statuses</option><option>Order Placed</option><option>New</option><option>Confirmed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select><button id="refresh">Refresh orders</button></div>
-<div class="tableWrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Kit</th><th>Delivery</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="orders"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
-<p id="dashboardMessage" class="muted" aria-live="polite"></p></section>
-</main>
+<section id="dashboard" hidden>
+<div class="sectionhead"><div><h2 style="margin-bottom:2px">Overview</h2><div class="muted">Live order summary</div></div><div class="actionrow"><button id="refresh" class="secondary">Refresh orders</button><button id="export">Export CSV</button><button id="logout" class="secondary">Log out</button></div></div>
+<div class="stats">
+<div class="stat"><span>Total orders</span><b id="total">0</b></div>
+<div class="stat"><span>Order Placed</span><b id="placed">0</b></div>
+<div class="stat"><span>Confirmed</span><b id="confirmed">0</b></div>
+<div class="stat"><span>Dispatched</span><b id="dispatched">0</b></div>
+<div class="stat"><span>Delivered</span><b id="delivered">0</b></div>
+<div class="stat"><span>Cancelled</span><b id="cancelled">0</b></div>
+</div>
+<div class="sectionhead"><div><h2 style="margin-bottom:2px">Analytics</h2><div class="muted">Based on orders currently available in the dashboard</div></div></div>
+<div class="analytics">
+<div class="chartbox"><h3>Orders by status</h3><div id="statusChart"></div></div>
+<div class="chartbox"><h3>Popular kit series</h3><div id="seriesChart"></div></div>
+</div>
+<div class="sectionhead"><div><h2 style="margin-bottom:2px">Order management</h2><div class="muted">Search, filter, inspect and update orders</div></div></div>
+<div class="tools"><input id="search" placeholder="Search Order ID, customer, phone or WhatsApp"><select id="filter"><option value="">All statuses</option><option>Order Placed</option><option>New</option><option>Confirmed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select><input id="dateFrom" type="date" aria-label="From date"><input id="dateTo" type="date" aria-label="To date"></div>
+<div class="tableWrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Kit</th><th>Delivery</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orders"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+<p id="dashboardMessage" class="muted" aria-live="polite"></p>
+</section></main>
+<div class="modalback" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal"><div class="modalhead"><h2 id="detailTitle">Order details</h2><button id="closeModal" class="secondary mini">Close</button></div><div id="detailContent"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 const ADMIN_EMAIL='jowharpklr@gmail.com';
-const configured=window.NEXORA_SUPABASE && !NEXORA_SUPABASE.url.includes('YOUR_') && !NEXORA_SUPABASE.anonKey.includes('YOUR_');
+const configured=window.NEXORA_SUPABASE&&NEXORA_SUPABASE.url&&!NEXORA_SUPABASE.url.includes('YOUR_')&&NEXORA_SUPABASE.anonKey&&!NEXORA_SUPABASE.anonKey.includes('YOUR_');
 let db,allOrders=[];
 const $=id=>document.getElementById(id);
 function say(id,text,cls='muted'){$(id).textContent=text;$(id).className=cls}
-function setup(){if(!configured){say('loginMessage','Setup needed: add Supabase URL and anon key in supabase-config.js.','error');return false}db=window.supabase.createClient(NEXORA_SUPABASE.url,NEXORA_SUPABASE.anonKey);return true}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!setup())return;say('loginMessage','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say('loginMessage',error.message,'error');return}if(data.user.email.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();say('loginMessage','This account is not authorized as the NEXORA admin.','error');return}await showDashboard()});
-async function showDashboard(){ $('loginPanel').hidden=true;$('dashboard').hidden=false;await loadOrders()}
-async function loadOrders(){say('dashboardMessage','Loading orders…');const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});if(error){say('dashboardMessage',error.message,'error');return}allOrders=data||[];render()}
-function render(){const q=$('search').value.toLowerCase(),f=$('filter').value;const rows=allOrders.filter(o=>(!f||o.status===f)&&(!q||(`${o.customer_name} ${o.phone}`).toLowerCase().includes(q)));
-$('total').textContent=allOrders.length;$('newCount').textContent=allOrders.filter(o=>o.status==='Order Placed'||o.status==='New').length;$('confirmed').textContent=allOrders.filter(o=>o.status==='Confirmed').length;$('delivered').textContent=allOrders.filter(o=>o.status==='Delivered').length;
-$('orders').innerHTML=rows.length?rows.map(o=>`<tr><td><b>${esc(o.id.slice(0,8))}</b><br><small>${new Date(o.created_at).toLocaleString()}</small></td><td><b>${esc(o.customer_name)}</b><br>${esc(o.phone)}<br>${esc(o.email||'')}</td><td>${esc(o.series)}<br>Qty: ${o.quantity}</td><td>${esc(o.address)}<br>${esc(o.district)} - ${esc(o.pincode)}</td><td>${esc(o.payment_method)}</td><td>${esc(o.status==='New'?'Order Placed':o.status)}</td><td><select class="status" data-id="${esc(o.id)}"><option ${o.status==='Order Placed'?'selected':''}>Order Placed</option><option ${o.status==='New'?'selected':''}>New</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Dispatched'?'selected':''}>Dispatched</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select><button class="saveStatus" data-id="${esc(o.id)}">Save</button></td></tr>`).join(''):'<tr><td colspan="7">No orders found.</td></tr>';
-document.querySelectorAll('.saveStatus').forEach(b=>b.onclick=async()=>{const id=b.dataset.id,select=document.querySelector(`select[data-id="${CSS.escape(id)}"]`);b.disabled=true;const {error}=await db.from('orders').update({status:select.value}).eq('id',id);b.disabled=false;if(error){say('dashboardMessage',error.message,'error');return}say('dashboardMessage','Order status updated.','success');await loadOrders()});
-say('dashboardMessage',`${rows.length} order(s) shown.`)}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('search').oninput=render;$('filter').onchange=render;$('refresh').onclick=loadOrders;
+function setup(){if(!configured){say('loginMessage','Setup needed: check Supabase URL and anon key in supabase-config.js.','error');return false}db=window.supabase.createClient(NEXORA_SUPABASE.url,NEXORA_SUPABASE.anonKey);return true}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!setup())return;say('loginMessage','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say('loginMessage',error.message,'error');return}if((data.user.email||'').toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();say('loginMessage','This account is not authorized as the NEXORA admin.','error');return}await showDashboard()});
+async function showDashboard(){$('loginPanel').hidden=true;$('dashboard').hidden=false;await loadOrders()}
+async function loadOrders(){say('dashboardMessage','Loading orders…');const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});if(error){say('dashboardMessage',error.message,'error');return}allOrders=data||[];render()}
+function statusCounts(){const statuses=['Order Placed','New','Confirmed','Dispatched','Delivered','Cancelled'];return Object.fromEntries(statuses.map(s=>[s,allOrders.filter(o=>o.status===s).length]))}
+function filteredOrders(){const q=$('search').value.trim().toLowerCase(),f=$('filter').value,from=$('dateFrom').value,to=$('dateTo').value;return allOrders.filter(o=>{const d=o.created_at?new Date(o.created_at).toISOString().slice(0,10):'';const hay=[o.id,o.customer_name,o.phone,o.whatsapp_number,o.email].join(' ').toLowerCase();return(!f||o.status===f)&&(!q||hay.includes(q))&&(!from||d>=from)&&(!to||d<=to)})}
+function render(){const c=statusCounts(),placed=c['Order Placed']+c.New;$('total').textContent=allOrders.length;$('placed').textContent=placed;$('confirmed').textContent=c.Confirmed;$('dispatched').textContent=c.Dispatched;$('delivered').textContent=c.Delivered;$('cancelled').textContent=c.Cancelled;
+const statusRows=[['Order Placed',placed],['Confirmed',c.Confirmed],['Dispatched',c.Dispatched],['Delivered',c.Delivered],['Cancelled',c.Cancelled]];drawBars('statusChart',statusRows);
+const series={};allOrders.forEach(o=>String(o.series||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>series[x]=(series[x]||0)+Number(o.quantity||1)));drawBars('seriesChart',Object.entries(series).sort((a,b)=>b[1]-a[1]));
+const rows=filteredOrders();$('orders').innerHTML=rows.length?rows.map(o=>`<tr><td><b>${esc(String(o.id||'').slice(0,8).toUpperCase())}</b><small>${o.created_at?new Date(o.created_at).toLocaleString():''}</small></td><td><b>${esc(o.customer_name)}</b><small>${esc(o.phone)}</small></td><td>${esc(o.series)}<small>Qty: ${esc(o.quantity)}</small></td><td>${esc(o.district)}<small>${esc(o.pincode)}</small></td><td>${esc(o.payment_method)}</td><td>${esc(o.status==='New'?'Order Placed':o.status)}</td><td><div class="actionrow"><button class="mini secondary detailsBtn" data-id="${esc(o.id)}">Details</button><a class="mini" target="_blank" rel="noopener" href="${waLink(o)}">WhatsApp</a><select class="status" data-id="${esc(o.id)}">${['Order Placed','New','Confirmed','Dispatched','Delivered','Cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s==='New'?'New':s}</option>`).join('')}</select><button class="mini saveStatus" data-id="${esc(o.id)}">Save</button></div></td></tr>`).join(''):'<tr><td colspan="7">No orders found.</td></tr>';
+document.querySelectorAll('.saveStatus').forEach(b=>b.onclick=()=>saveStatus(b));document.querySelectorAll('.detailsBtn').forEach(b=>b.onclick=()=>showDetails(b.dataset.id));say('dashboardMessage',`${rows.length} of ${allOrders.length} order(s) shown.`)}
+function drawBars(id,items){const max=Math.max(1,...items.map(x=>x[1]));$(id).innerHTML=items.length?items.map(([name,n])=>`<div class="barrow"><span>${esc(name)}</span><div class="track"><div class="fill" style="width:${n/max*100}%"></div></div><b>${n}</b></div>`).join(''):'<p class="muted">No data yet.</p>'}
+function waLink(o){const phone=String(o.whatsapp_number||o.phone||'').replace(/\D/g,'');const msg=`Hello ${o.customer_name||''}, this is NEXORA Kids regarding your order ${String(o.id||'').slice(0,8).toUpperCase()}.`;return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`}
+async function saveStatus(b){const id=b.dataset.id,sel=document.querySelector(`select.status[data-id="${CSS.escape(id)}"]`);b.disabled=true;const {error}=await db.from('orders').update({status:sel.value}).eq('id',id);b.disabled=false;if(error){say('dashboardMessage',error.message,'error');return}say('dashboardMessage','Order status updated.','success');await loadOrders()}
+function showDetails(id){const o=allOrders.find(x=>String(x.id)===String(id));if(!o)return;const fields=[['Order ID',o.id],['Order date',o.created_at?new Date(o.created_at).toLocaleString():'' ],['Customer',o.customer_name],['Mobile',o.phone],['WhatsApp',o.whatsapp_number],['Email',o.email],['Series',o.series],['Quantity',o.quantity],['Payment',o.payment_method],['Address',o.address],['District / City',o.district],['Pincode',o.pincode],['Notes',o.notes],['Status',o.status]];$('detailContent').innerHTML=`<div class="detailgrid">${fields.map(([k,v])=>`<div class="detail"><b>${esc(k)}</b>${esc(v||'—')}</div>`).join('')}</div><div class="modalactions"><a class="btn" target="_blank" rel="noopener" href="${waLink(o)}">Contact on WhatsApp</a><button class="secondary" onclick="window.print()">Print details</button></div>`;$('detailModal').classList.add('open')}
+function exportCSV(){const rows=filteredOrders();if(!rows.length){say('dashboardMessage','No orders to export for the selected filters.','error');return}const cols=['id','created_at','customer_name','phone','whatsapp_number','email','series','quantity','payment_method','address','district','pincode','notes','status'];const cell=v=>`"${String(v??'').replace(/"/g,'""')}"`;const csv=[cols.join(','),...rows.map(o=>cols.map(k=>cell(o[k])).join(','))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NEXORA-Kids-orders.csv';a.click();URL.revokeObjectURL(url);say('dashboardMessage',`${rows.length} order(s) exported.`,'success')}
+$('search').oninput=render;$('filter').onchange=render;$('dateFrom').onchange=render;$('dateTo').onchange=render;$('refresh').onclick=loadOrders;$('export').onclick=exportCSV;$('closeModal').onclick=()=>$('detailModal').classList.remove('open');$('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('open')};
 $('logout').onclick=async()=>{await db.auth.signOut();$('dashboard').hidden=true;$('loginPanel').hidden=false;$('password').value='';say('loginMessage','You are logged out.')};
-(async()=>{if(!setup())return;const {data}=await db.auth.getSession();if(data.session){if(data.session.user.email.toLowerCase()===ADMIN_EMAIL)await showDashboard();else await db.auth.signOut()}})();
+(async()=>{if(!setup())return;const {data}=await db.auth.getSession();if(data.session){if((data.session.user.email||'').toLowerCase()===ADMIN_EMAIL)await showDashboard();else await db.auth.signOut()}})();
 </script></body></html>
