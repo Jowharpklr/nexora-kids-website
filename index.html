@@ -150,7 +150,7 @@ try{const client=window.supabase.createClient(NEXORA_SUPABASE.url,NEXORA_SUPABAS
 const {data,error}=await client.rpc('track_nexora_order',{p_order_ref:document.getElementById('trackOrderId').value.trim().toUpperCase(),p_mobile:document.getElementById('trackMobile').value.trim()});
 if(error)throw error;if(!data){out.textContent='No matching order found. Please check the Order ID and mobile number.';return;}
 const box=document.createElement('div');box.className='order-success';const h=document.createElement('strong');h.textContent='Order '+data.order_ref;
-const d=document.createElement('p');d.textContent='Status: '+data.status+' | Series: '+data.series+' | Quantity: '+data.quantity;
+const d=document.createElement('p');d.textContent='Status: '+(data.status==='New'?'Order Placed':data.status)+' | Series: '+data.series+' | Quantity: '+data.quantity;
 const dt=document.createElement('p');dt.textContent='Order date: '+new Date(data.created_at).toLocaleDateString();box.append(h,d,dt);out.replaceChildren(box);
 }catch(err){out.textContent='Unable to track this order. Please try again later.';}finally{btn.disabled=false;}});})();
 </script>
