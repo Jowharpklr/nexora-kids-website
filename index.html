@@ -30,7 +30,16 @@
 <label>Customer name *<input name="customer_name" required maxlength="100" autocomplete="name"></label>
 <label>Mobile number *<input name="phone" required type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
 <label>Email (optional)<input name="email" type="email" maxlength="150" autocomplete="email"></label>
-<label>Choose kit series *<select name="series" required><option value="">Select a series</option><option>Jungle Safari</option><option>Ocean World</option><option>Magic Kingdom</option><option>Space Explorer</option></select></label>
+<fieldset class="full series-picker" style="border:1px solid #d8e1e8;border-radius:12px;padding:14px">
+<legend style="font-weight:800;color:var(--navy)">Choose kit series * (Select one or more)</legend>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="series" value="Jungle Safari"> Jungle Safari</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="series" value="Ocean World"> Ocean World</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="series" value="Magic Kingdom"> Magic Kingdom</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="series" value="Space Explorer"> Space Explorer</label>
+</div>
+<small style="display:block;margin-top:8px;color:#64748b">You can select multiple series in one order. Quantity below is the total number of kits across your selected series.</small>
+</fieldset>
 <label>Quantity *<input name="quantity" type="number" min="1" max="20" value="1" required></label>
 <label>Payment preference *<select name="payment_method" required><option value="">Select</option><option>Cash on Delivery (confirm availability)</option><option>UPI after confirmation</option></select></label>
 <label class="full">Delivery address *<textarea name="address" required maxlength="1000" rows="3" autocomplete="street-address"></textarea></label>
@@ -66,6 +75,9 @@
   }
   btn.disabled=true; btn.textContent='Submitting…';
   const f=new FormData(form), data=Object.fromEntries(f.entries());
+  const selectedSeries=f.getAll("series");
+  if(!selectedSeries.length){msg.textContent="Please select at least one kit series.";return;}
+  data.series=selectedSeries.join(", ");
   data.quantity=Number(data.quantity); data.status='New';
   // Generate the UUID client-side so anonymous customers can see a reference
   // without granting public read access to order records.
