@@ -104,7 +104,7 @@
   const selectedSeries=f.getAll("series");
   if(!selectedSeries.length){msg.textContent="Please select at least one kit series.";return;}
   data.series=selectedSeries.join(", ");
-  data.quantity=Number(data.quantity); data.status='New';
+  data.quantity=Number(data.quantity); data.status='Order Placed';
   // Generate the UUID client-side so anonymous customers can see a reference
   // without granting public read access to order records.
   data.id=crypto.randomUUID();
